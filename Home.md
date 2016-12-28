@@ -36,7 +36,7 @@ if they wish but this is out of the SWORD remit.
     * Adding New Metadata and Packages or Files to a Container with Multipart
 * Deleting the Content of a Resource
 * Deleting the Container
-* Retrieving the [SWORD2] Statement  -- //partial support//
+* Retrieving the [SWORD2] Statement
 * Authentication and Mediated Deposit
     * Mediation In Service Description
 * Continued Deposit
