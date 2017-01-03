@@ -1,4 +1,4 @@
-== Basic Guide ==
+## Basic Guide
 
 The client will help you create, add, amend and delete content being held in a SWORD2 repository (this document will use the word server and phrase SWORD2 repository interchangeably).
 
@@ -8,66 +8,61 @@ As a client, you will need to specify which collection you are going to work wit
 
 The server's **"Service Document"** is a key, if not crucial thing to know as it lets the client discover the capabilities and locations of the available Collections. 
 
-=== Connecting to SWORD v2 compliant servers ===
+## Connecting to SWORD v2 compliant servers
 
-You will need the URL of the server's Service Document. The SWORD2 specification [[http://sword-app.svn.sourceforge.net/viewvc/sword-app/spec/trunk/SWORDProfile.html?revision=HEAD#autodiscovery|suggests]] that this may be embedded in HTML pages by means of the following <link> element:
+You will need the URL of the server's Service Document. The SWORD2 specification [http://sword-app.svn.sourceforge.net/viewvc/sword-app/spec/trunk/SWORDProfile.html?revision=HEAD#autodiscovery](suggests) that this may be embedded in HTML pages by means of the following <link> element:
 
-{{{
+```html
 <html:link rel="sword" href="[Service Document URL]"/>
-}}}
+```
 
 So, to get started (Service Document URL is often shortened to SD-URI)
 
-{{{
-#!python
+```python
 from sword2 import Connection
 c = Connection("http://my.server.com/sd-uri", user_name="....", user_pass="......")
-}}}
+```
 
 (It is almost certain that you will also need to supply a username and password to communicate with the server.)
 
 By default, the client will not contact the remote server and retrieve this document until asked to.
 
-{{{
-#!python
+```python
 c.get_service_document()
-}}}
+```
 
 The Connection can alternatively be given the service document, should a local copy exist:
 
-{{{
-#!python
+```python
 with open("servicedoc.xml", "r") as sd:
     c.load_service_document(sd.read())
-}}}
+```
 
 The Service Document will be loaded and stored in the 'sd' attribute of the Connection and will be accessible from there.
 
-Note that you can set one of Connections many startup flags, 'download_service_document' to True for it to attempt to download the Service Document. Please see [[http://packages.python.org/sword2/sword2.connection.Connection-class.html|sword2.Connection]] within the [[http://packages.python.org/sword2/|API documentation]] for more details on these flags.
+Note that you can set one of Connections many startup flags, 'download_service_document' to True for it to attempt to download the Service Document. Please see [http://packages.python.org/sword2/sword2.connection.Connection-class.html](sword2.Connection) within the [http://packages.python.org/sword2/](API documentation) for more details on these flags.
 
-=== Checking the Service Document ===
+## Checking the Service Document
 
 First, make sure that you have a valid service document. One easy way is to check to see if the connection has a service document attribute ('sd'):
 
-{{{
-#!python
+```python
 >>> c.sd != None
-True 
 
 # We can do further checks on this document:
 >>> c.sd.parsed           # Was the document valid XML and parsable?
 True
 >>> c.sd.valid            # Did the document conform to the SWORD2 profile?
 True
-}}}
+```
 
 If something has gone wrong, then it is best to examine some of the low-level actions that occurred. The Connection class keeps a history of all the transactions it attempts (when started with the default flags) and this is logged in a attribute called 'history'.
 
 This can be 'print'ed out to give a reasonably easy to scan report about what happened:
 
 Example of a failed load (as the service document did not exist at the given URI)
-{{{
-#!python
+
+```python
 >>> print len(c.history)
 2
 >>> print c.history
@@ -111,39 +106,38 @@ process_duration:   0.126793861389
   }
  }
 ]
-}}}
+```
 
 All history 'items' have a type which labels the type of activity they represent and all the data in the report is accessible through the object:
 
-{{{
-#!python
+```python
 >>> c.history[0]['type']
 'init'
 >>> c.history[1]['response']['status']
 '404'
-}}}
+```
 
 You can also alter the logging levels of the client - it becomes quite verbose when set to 'DEBUG'!
 
 To correct the incorrect Service Document URI, you can either change the stored uri (c.sd_iri) or alternatively, just create a new instance of the Connection class (and optionally, copy across the history object.)
 
-=== Service Document information ===
+## Service Document information
 
 Now, to have a look around it:
 
-{{{
+```python
 >>> len(c.workspaces)
 1
 # 'workspaces' attribute is taken from the 'sd' object:
 >>> c.workspaces == c.sd.workspaces
 True
-}}}
+```
 
 The 'workspaces' are a list of paired items, the first is the title of the workspace, and the second is a list of the collections within it.
 
 So, a short way to grab the first collection from the first workspace is:
 
-{{{
+```python
 >>> collection = c.workspaces[0][1][1]
 >>> collection
 <sword2.SDCollection - title: Collection 8916f13f-7be6-471f-ba31-c6faf1cbcf25>
@@ -156,20 +150,19 @@ SWORD: Mediation? - 'True'
 SWORD: Treatment - 'Treatment description'
 SWORD: Accept Packaging: '['http://purl.org/net/sword/package/SimpleZip', 'http://purl.org/net/sword/package/Binary', 'http://purl.org/net/sword/package/METSDSpaceSIP']'
 SWORD: Nested Service Documents - '['http://localhost:8080/sd-uri/f7ca101e-d303-413b-ac60-738d5a1507dc']'
-}}}
+```
 
-=== Creating a new item from a file ===
+## Creating a new item from a file
 
 Consider that we have a file ("foo.png") of things to deposit into the collection above. How do we put that file into the collection as a new thing?
 
 We need to tell it about :
 
 * what collection we want to put it in
-** Either by supplying the collection's 'href' or by specifying the workspace and collection labels and leaving the client to work it out.
+    * Either by supplying the collection's 'href' or by specifying the workspace and collection labels and leaving the client to work it out.
 * what the file is and what to do with it
 
-{{{
-#!python
+```python
 ...
 >>> collection.href
 'http://localhost:8080/col-uri/8916f13f-7be6-471f-ba31-c6faf1cbcf25'
@@ -209,40 +202,37 @@ Link rel:'alternate' -- [{'href': 'http://localhost:8080/html/8916f13f-7be6-471f
 Link rel:'edit-media' -- [{'href': 'http://localhost:8080/em-uri/8916f13f-7be6-471f-ba31-c6faf1cbcf25/11605c9f-b69b-4ba0-ab75-155b5c137995'}, {'href': 'http://localhost:8080/em-uri/8916f13f-7be6-471f-ba31-c6faf1cbcf25/11605c9f-b69b-4ba0-ab75-155b5c137995.atom', 'type': 'application/atom+xml;type=feed'}]
 Link rel:'http://purl.org/net/sword/terms/add' -- [{'href': 'http://localhost:8080/em-uri/8916f13f-7be6-471f-ba31-c6faf1cbcf25/11605c9f-b69b-4ba0-ab75-155b5c137995'}]
 
-}}}
+```
 
 (Check the API documentation for more information on how to use 'Connection.create_resource')
 
 This receipt is a very useful thing and will be used in later transactions.
 
-=== Creating a new item with metadata only ===
+## Creating a new item with metadata only
 
 We have to specify the collection as before with the binary file so the same comments about that stand.
 
 The key difference is that we want to put in a metadata record instead of a file or package. In the SWORD2 specification, this should be an atom:entry document. There is a convenience class in the sword2 library which simplifies its creation:
 
-{{{
-#!python
+```python
 >>> from sword2 import Entry
 >>> e = Entry()   # it can be opened blank, but more usefully...
 >>> e = Entry(id="atom id",
               title="atom title",
               dcterms_identifier="some other id",
               etc)
-}}}
+```
 
 That's it - the metadata entry is created and ready to be uploaded:
 
-{{{
-#!python
+```python
 >>> receipt = c.create_resource(col_iri = collection.href,
                        metadata_entry = e)
-}}}
+```
 
 The Entry is wrapper over the top of an XML document (etree.Element instance) and provides a number of methods to simplify building the Entry:
 
-{{{
-#!python
+```python
 # Adding fields to the metadata entry
 # dcterms (and other, non-atom fields) can be used by passing in a parameter with an underscore between the 
 # prefix and element name, eg:
@@ -266,14 +256,13 @@ The Entry is wrapper over the top of an XML document (etree.Element instance) an
     <dcterms:title>dcterms title</dcterms:title>
 </entry>
 >>> 
-}}}
+```
 
 While the SWORD2 profile only names Dublin Core Terms (dcterms) as a potential namespace with which to include other metadata, it does not limit this.
 
 To add and use other namespaces with 'Entry':
 
-{{{
-#!python
+```python
 # Other namespaces - use `Entry.register_namespace` to add them to the list of those considered  (prefix, URL):
 >>> e.register_namespace("myschema", "http://example.org")
 >>> e.add_fields(myschema_foo = "bar")
@@ -291,18 +280,17 @@ To add and use other namespaces with 'Entry':
     <dcterms:title>dcterms title</dcterms:title>
     <myschema:foo xmlns:myschema="http://example.org">bar</myschema:foo>
 </entry>
-}}}
+```
 
 This class doesn't provide editing/updating functions as the full etree API is exposed through the attribute 'entry'. For example:
 
-{{{
-#!python
+```python
 >>> e.entry
 <Element {http://www.w3.org/2005/Atom}entry at 0x2e7df50>
 >>> dir(e.entry)
 ['__class__', '__contains__', '__copy__', '__deepcopy__', '__delattr__', '__delitem__', '__doc__', '__format__', '__getattribute__', '__getitem__', '__hash__', '__init__', '__iter__', '__len__', '__new__', '__nonzero__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', '_init', 'addnext', 'addprevious', 'append', 'attrib', 'base', 'clear', 'extend', 'find', 'findall', 'findtext', 'get', 'getchildren', 'getiterator', 'getnext', 'getparent', 'getprevious', 'getroottree', 'index', 'insert', 'items', 'iter', 'iterancestors', 'iterchildren', 'iterdescendants', 'iterfind', 'itersiblings', 'itertext', 'keys', 'makeelement', 'nsmap', 'prefix', 'remove', 'replace', 'set', 'sourceline', 'tag', 'tail', 'text', 'values', 'xpath']
 >>> len(e.entry.getchildren())
 14
-}}}
+```
 
-[[AlterAmendDelete|Next: altering the deposited resource]]
+[AlterAmendDelete](Next: altering the deposited resource)
