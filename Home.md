@@ -1,6 +1,6 @@
 # Python client for SWORD version 2 (SWORD2)
 
-[[http://www.sword-app.org|SWORD homepage]]
+[http://www.sword-app.org](SWORD homepage)
 
 ## SWORD overview
 
@@ -47,7 +47,7 @@ if they wish but this is out of the SWORD remit.
 
 ### Dependencies
 
-The core dependency is [[http://code.google.com/p/httplib2/|httplib2]], and uses this for all of its HTTP requests and response handling.
+The core dependency is [http://code.google.com/p/httplib2/](httplib2), and uses this for all of its HTTP requests and response handling.
 
 The python client tries to use any suitable ElementTree library implementation (lxml, xml.etree, cElementTree, ElementTree) and will fail without one. 
 
