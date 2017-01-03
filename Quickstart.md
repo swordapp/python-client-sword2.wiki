@@ -1,17 +1,16 @@
-== Install ==
+# Install
 
-The package is in the Pypi cheeseshop so can be installed via:
+The package is in the pypi cheeseshop so can be installed via:
 
 easy_install sword2
 
-== Use ==
+## Use
 
 The key classes in the module are Connection (the HTTP/SWORD2 client) and Entry (easy means to create metadata (atom) entry documents).
 
-=== Connect to a sword server using the URL for its service document (SD_URI), pick a collection and submit a zip file to the collection: ===
+### Connect to a sword server using the URL for its service document (SD_URI), pick a collection and submit a zip file to the collection
 
-{{{
-#!python
+```python
 from sword2 import Connection
 c = Connection(SD_URI, user_name = "foo", user_pass="bar")
 c.get_service_document()
@@ -47,4 +46,4 @@ updated_receipt = c.update(metadata_entry = e,
                            dr = receipt,   # use the receipt to discover the right URI to use
                            in_progress = False)  # finish the deposit
 
-}}}
+```
