@@ -1,14 +1,14 @@
-== Amending or updating resources ==
+# Amending or updating resources
 
 The Connection methods all share the same type of parameters but need to be given different URIs to work on. You can either do this explicitly or you can pass in a deposit receipt object (returned by a previous transaction such as a create_resource one) and the correct URI will be found and used automatically.
 
-=== General hint ===
+## General hint
 
 Keeping track of which URI ("IRI" as the SWORD2 profile uses) to use for which type of request can be confusing at times. The deposit receipt is a great shortcut as this can be passed as a parameter to the update and append methods and the method will try to find the correct URI to use for what you are trying to accomplish automatically.
 
 (in the following examples, the variable 'c' is a reference to a sword2.Connection instance.)
 
-=== Replacing the content of a resource ===
+## Replacing the content of a resource
 
 'Connection.update' - uses the Edit-Media-IRI, (EM-IRI)
 
@@ -23,17 +23,16 @@ Like the Connection.create, this method alters the type of SWORD request it make
 
 Example:
 
-{{{
-#!python
+```python
 update_receipt = c.update(payload=data_bytestring, 
                           mimetype="application/zip", 
                           filename="foo.zip", 
                           packaging = "http://purl.org/net/sword/package/Binary", 
                           dr = receipt)
 assert update_receipt.code == 200
-}}}
+```
 
-=== Replacing the metadata record of a resource ===
+## Replacing the metadata record of a resource
 
 Connection.update - uses the Edit-IRI
 
@@ -47,8 +46,7 @@ As above, but set the metadata_entry parameter, not the file-specific ones. Note
 
 Example:
 
-{{{
-#!python
+```python
 from sword2 import Entry
 e = Entry(id = "atomid",
           title = ".....",
@@ -58,15 +56,15 @@ e = Entry(id = "atomid",
 updated_metadata_receipt = c.update(metadata_entry = e,
                                     dr = receipt)
 assert added_file_receipt.code == 200
-}}}
+```
 
-=== Replacing both the content and the metadata for a given resource ===
+## Replacing both the content and the metadata for a given resource
 
 Connection.update - uses Edit-IRI (edit_iri)
 
 Set both the metadata and the file-specific parameters as above and the method will automatically switch to a multipart-related request, as required by the SWORD2 profile.
 
-=== Adding files, metadata or both to a resource ===
+## Adding files, metadata or both to a resource
 
 Connection.append  -- uses the Sword-Edit-IRI or SE-IRI
 * "add more content or metadata or both to the Resource itself"
@@ -74,30 +72,29 @@ Connection.append  -- uses the Sword-Edit-IRI or SE-IRI
 
 Example:
 
-{{{
-#!python
+```python
 added_file_receipt = c.append(payload=data_bytestring, 
                               mimetype="application/zip", 
                               filename="foo.zip", 
                               packaging = "http://purl.org/net/sword/package/Binary", 
                               dr = receipt)
 assert added_file_receipt.code == 201
-}}}
+```
 
 
-=== Connection.add_file_to_resource ===
+## Connection.add_file_to_resource
+
 [uses the Edit-Media-IRI]
 * "This feature is for use when clients wish to send individual files to the server and to receive back the IRI for the created resource."
 * Uses the same parameters as 'update' above
 
 Example:
 
-{{{
-#!python
+```python
 added_file_receipt = c.add_file_to_resource(payload=data_bytestring, 
                                             mimetype="application/zip", 
                                             filename="foo.zip", 
                                             packaging = "http://purl.org/net/sword/package/Binary", 
                                             edit_media_iri = receipt.edit_media)
 assert added_file_receipt.code == 201
-}}}
+```
