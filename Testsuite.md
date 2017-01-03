@@ -2,17 +2,16 @@
 
 There are two main sets of tests:
 
-* Functional tests (in **tests/functional**|)
+* Functional tests (in **tests/functional**)
     * These are mainly internal I/O tests, checking that the classes and most of the methods are behaving as expected, and that convenience methods and the like work correctly. These do not need to have access to an external SWORD v2 compliant server and so do not test the HTTP communication methods directly.
-    * There is a script within .hooks/precommit.sh which can be added to the mercurial settings to make sure that any commits to the repository must pass these tests. See [[PrecommitHook|this]] for details on how to add this to your local copy.
     * These tests can be run using 'nose' as follows:
 
 ```
 nosetests tests/functional
 ```
 
-* HTTP tests (in **tests/http)
-    * These test the various SWORD2 HTTP requests with an external SWORD v2 server. Currenly, the testsuite requires an instance of the [[http://sword-app.svn.sourceforge.net/viewvc/sword-app/sss/trunk/|Simple Sword Server]] running locally to test against.
+* HTTP tests (in **tests/http**)
+    * These test the various SWORD2 HTTP requests with an external SWORD v2 server. Currenly, the testsuite requires an instance of the [http://sword-app.svn.sourceforge.net/viewvc/sword-app/sss/trunk/](Simple Sword Server) running locally to test against.
     * These can be run using 'nose' as follows:
 
 ```
