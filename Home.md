@@ -57,16 +57,14 @@ The python client tries to use any suitable ElementTree library implementation (
 
 * [[Installation]]
 * [[Quickstart]]
-* [[BasicUsage|Basic guide for use]]
-* [[Multipart|Uploading files with a metadata entry (uses Multipart-related)]]
-* [[AlterAmendDelete| Replacing files, adding/amending metadata records and deleting]]
+* [BasicUsage](Basic guide for use)
+* [AlterAmendDelete](Replacing files, adding/amending metadata records and deleting)
 * Detailed features:
     * [[TransactionHistory|Transaction History]]
     * [[Logging|Logging configuration]]
-    * [[Testsuite| Testsuite information]]
-        * [[CIHowto| Continuous Integration - HOWTO with Jenkins]]
-        * [[PrecommitHook| Adding the functional test pre-commit hook]]
+    * [Testsuite](Testsuite information)
+        * [CIHowto](Continuous Integration - HOWTO with Jenkins)
 * Issues to be aware of:
-    * [[NonStreamingGlitch|httplib2, authentication and file-like objects]]
+    * [NonStreamingGlitch](httplib2, authentication and file-like objects)
 
 
