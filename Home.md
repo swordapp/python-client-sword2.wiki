@@ -1,6 +1,6 @@
 # Python client for SWORD version 2 (SWORD2)
 
-[http://www.sword-app.org](SWORD homepage)
+[SWORD homepage](http://www.sword-app.org)
 
 ## SWORD overview
 
